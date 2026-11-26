@@ -15,24 +15,24 @@
     "knip": "knip"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@vueuse/core": "^15.0.0",
-    "tailwindcss": "^4.3.3",
-    "vue": "^3.5.44",
-    "vue-router": "^5.4.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vueuse/core": "^15.1.0",
+    "tailwindcss": "^4.3.5",
+    "vue": "^3.5.46",
+    "vue-router": "^5.5.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@types/node": "^26.6.10",
+    "@vitejs/plugin-vue": "^6.0.11",
     "@vue/tsconfig": "^0.9.1",
-    "knip": "^6.43.0",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.89.0",
-    "oxlint-tsgolint": "^7.0.2005",
+    "knip": "^6.48.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "oxlint-tsgolint": "^7.0.2008",
     "typescript": "~6.0.3",
-    "vite": "^8.3.5",
-    "vitest": "^5.0.5",
-    "vue-tsc": "^3.3.13"
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.3.14"
   }
 }
