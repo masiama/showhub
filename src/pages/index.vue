@@ -23,6 +23,13 @@ const router = useRouter();
 const searchInput = useTemplateRef("searchInput");
 const searchQuery = ref(getQueryValue(route.query.q));
 
+const genres = computed(() => Array.from(showsByGenre.value.keys()).sort());
+const selectedGenre = ref<string>();
+const handleGenreSelect = (e: Event) => {
+  const target = e.target as HTMLSelectElement;
+  selectedGenre.value = target.value === "all" ? undefined : target.value;
+};
+
 const totalShows = computed(() => data.value?.length ?? 0);
 const trimmedSearchQuery = computed(() => searchQuery.value.trim());
 const isSearching = computed(() => trimmedSearchQuery.value.length > 0);
@@ -31,10 +38,12 @@ const filteredShows = computed(() =>
 );
 const searchResultsTitle = computed(() => `Matches for "${trimmedSearchQuery.value}"`);
 const genreSections = computed(() =>
-  Array.from(showsByGenre.value.entries()).sort(
-    ([leftGenre, leftShows], [rightGenre, rightShows]) =>
-      rightShows.length - leftShows.length || leftGenre.localeCompare(rightGenre),
-  ),
+  Array.from(showsByGenre.value.entries())
+    .filter(([g]) => selectedGenre.value === undefined || selectedGenre.value === g)
+    .sort(
+      ([leftGenre, leftShows], [rightGenre, rightShows]) =>
+        rightShows.length - leftShows.length || leftGenre.localeCompare(rightGenre),
+    ),
 );
 
 const clearSearch = () => (searchQuery.value = "");
@@ -125,6 +134,10 @@ onKeyDown("Escape", (event) => {
                 Clear
               </button>
             </div>
+            <select :value="selectedGenre ?? 'all'" @change="handleGenreSelect">
+              <option value="all">All</option>
+              <option v-for="genre in genres" :key="genre" :value="genre">{{ genre }}</option>
+            </select>
             <p class="text-xs text-slate-500">
               Press
               <Kbd code="/" />
